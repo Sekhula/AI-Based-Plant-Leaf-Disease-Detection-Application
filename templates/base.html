@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🌿Smart Farming system driven by AI</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- CSS Files -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  {% if request.path == '/history' %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/history.css') }}">
+  {% elif request.path == '/graphs' %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/graphs.css') }}">
+  {% endif %}
+  
+  <!-- JS Files -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% if request.path == '/history' %}
+    <script src="{{ url_for('static', filename='js/history.js') }}"></script>
+  {% elif request.path == '/graphs' %}
+    <script src="{{ url_for('static', filename='js/graphs.js') }}"></script>
+  {% endif %}
+</head>
+<body>
+  <div class="navbar">
+    <a href="/">🌿 Plant Disease Detection</a>
+    <a href="/graphs">📊 Graphs</a>
+    <a href="/history">🧾 History</a>
+  </div>
+
+  <div class="container">
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>
